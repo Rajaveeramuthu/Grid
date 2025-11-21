@@ -1,0 +1,75 @@
+package rvm;
+import java.util.*;
+
+public class Grid {
+
+    public static void main(String[] args) {
+    	Scanner sc = new Scanner(System.in);
+        int N = 0;
+        while (true) {
+            System.out.print("Enter N (grid size): ");
+            String input = sc.nextLine();
+            try {
+                N = Integer.parseInt(input);
+                if (N > 0) break;
+                else System.out.println("Enter a positive number.");
+            } catch (Exception e) {
+                System.out.println("Invalid input!");
+            }
+        }
+
+        int[][] grid = new int[N][N];
+        Random rand = new Random();
+
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                int num;
+                do {
+                    num = rand.nextInt(19) + 2;
+                } while (num % 2 != 0);
+                grid[i][j] = num;
+            }
+        }
+
+        System.out.println("\nStep 1:\n");
+        printGrid(grid, -1);
+
+        int X = 0;
+        while (true) {
+            System.out.print("\nSelect a number between 2 and 20: ");
+            String input = sc.nextLine();
+            try {
+                X = Integer.parseInt(input);
+                if (X >= 2 && X <= 20 && X % 2 == 0) break;
+                else System.out.println("Enter an EVEN number 2–20.");
+            } catch (Exception e) {
+                System.out.println("Invalid input!");
+            }
+        }
+
+        int count = 0;
+        for (int[] row : grid) {
+            for (int val : row) {
+                if (val == X) count++;
+            }
+        }
+
+        System.out.println("\nStep 2:\n");
+        printGrid(grid, X);
+
+        System.out.println("\nThe number " + X + " occurred " + count + " time(s).");
+    }
+
+    public static void printGrid(int[][] grid, int highlight) {
+        for (int[] row : grid) {
+            for (int val : row) {
+                if (val == highlight) {
+                    System.out.print("[" + val + "] ");
+                } else {
+                    System.out.print(val + " ");
+                }
+            }
+            System.out.println();
+        }
+    }
+}
